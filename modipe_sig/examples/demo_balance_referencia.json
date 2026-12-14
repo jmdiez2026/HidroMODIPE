@@ -1,0 +1,12 @@
+{
+  "area_m2": 160000.0,
+  "celdas": 6400,
+  "lluvia_L": 8000000.0,
+  "infiltracion_L": 7568573.077819079,
+  "capturada_L": 14088.553237676471,
+  "salida_L": 417338.36894324387,
+  "excedente_depresiones_L": 0.0,
+  "residual_L": 5.238689482212067e-10,
+  "reinfiltracion": true,
+  "relleno": false
+}

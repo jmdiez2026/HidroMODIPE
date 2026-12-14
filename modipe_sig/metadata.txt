@@ -1,0 +1,18 @@
+[general]
+name=HidroMODIPÉ
+qgisMinimumVersion=3.28
+qgisMaximumVersion=3.99
+version=0.1.2
+experimental=True
+deprecated=False
+author=MODIPÉ-SIG — prototipo de investigación
+email=
+description=Conservación de aguas: MODIPÉ clásico, umbrales de escorrentía, balance D8 y mediciones forestales.
+about=Implementación independiente del modelo de Andrés Martínez de Azagra Paredes, con extensiones SIG experimentales. Consultar README.md y documentación técnica.
+category=Analysis
+hasProcessingProvider=yes
+icon=icon.svg
+repository=https://github.com/jmdiez2026/HidroMODIPE
+tracker=https://github.com/jmdiez2026/HidroMODIPE/issues
+changelog=0.1.2: corrección de la ejecución de los diez algoritmos, registro sin interfaz y aviso de fallo en la instalación.
+    0.1.1: botón de actualización, validación de ZIP y nombre HidroMODIPÉ.

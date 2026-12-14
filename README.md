@@ -1,20 +1,18 @@
-# HidroMODIPÉ · versión 0.1.1 experimental
+# HidroMODIPÉ · versión 0.1.2 experimental
 
-> Estado de este repositorio: documentación inicial de la versión 0.1.1. El código y el ZIP instalable todavía están pendientes de transferencia a GitHub.
-
-**Conservación de aguas y restauración hidrológico-forestal en QGIS**  
+**Conservación de aguas y restauración hidrológico-forestal en QGIS**
 14 de diciembre de 2026 · Primera implementación independiente para pruebas.
 
-Modelo original: **Andrés Martínez de Azagra Paredes** (1996). MODIPÉ 2.0 (2004): José Miguel Hospital Villacorta y Andrés Martínez de Azagra. El presente código es una reimplementación nueva, no una modificación de su ejecutable ni una versión oficial autorizada por sus autores. Las extensiones SIG son hipótesis nuevas de investigación. No distribuir públicamente sin acordar autoría y condiciones de licencia.
+Modelo original: **Andrés Martínez de Azagra Paredes** (1996). MODIPÉ 2.0 (2004): José Miguel Hospital Villacorta y Andrés Martínez de Azagra. El presente código es una reimplementación nueva, no una modificación de su ejecutable ni una versión oficial autorizada por sus autores. Las extensiones SIG son hipótesis nuevas de investigación. Esta publicación experimental no establece una licencia de redistribución.
 
 ## 1. Instalación
 
-1. Descargar `HidroMODIPE_0_1_1.zip`. **No es necesario descomprimirlo para instalarlo.**
+1. Descargar [HidroMODIPE_0_1_2.zip](https://github.com/jmdiez2026/HidroMODIPE/releases/download/v0.1.2/HidroMODIPE_0_1_2.zip). **No es necesario descomprimirlo para instalarlo.**
 2. Abrir QGIS 3.x (objetivo: 3.28 o posterior; recomendado probar primero en 3.40 LTR o una versión 3.x mantenida). Activar el complemento nativo Processing/Procesos.
 3. Complementos → Administrar e instalar complementos → Instalar a partir de ZIP → elegir el archivo.
 4. Abrir el icono verde MODIPÉ-SIG o el menú Complementos → HidroMODIPÉ. También aparece el proveedor MODIPÉ-SIG en la caja de herramientas de Procesos.
 
-Dependencias: Python, NumPy, GDAL/OGR y PyQt que acompañan normalmente a QGIS. No instalar paquetes adicionales dentro de QGIS. No se necesita el ejecutable antiguo. Este paquete **no ha sido ejecutado dentro de QGIS** en el entorno de desarrollo; es una versión alfa que necesita la prueba de integración indicada en §7. QGIS 4 no se ha evaluado.
+Dependencias: Python, NumPy, GDAL/OGR y PyQt que acompañan normalmente a QGIS. No instalar paquetes adicionales dentro de QGIS. No se necesita el ejecutable antiguo. Se probó con QGIS 3.44.15 en Windows y GDAL 3.13.3. Ver el alcance en el apartado 7. QGIS 4 no se ha evaluado.
 
 ## 2. Qué incluye
 
@@ -66,7 +64,7 @@ Los resultados temporales de QGIS pueden desaparecer cuando se cierre el program
 
 El rectángulo se puede dibujar sobre **cualquier mapa base cargado en QGIS** (relieve, ortofoto, topográfico, etc.). No se incorpora un acceso no autorizado a Google Relief. El selector de CRS permite ETRS89/UTM en su huso o cualquier CRS proyectado métrico adecuado.
 
-**MDT:** [CNIG](https://centrodedescargas.cnig.es/CentroDescargas/modelos-digitales-elevaciones) distribuye productos de 0,5, 2, 5, 25 y 200 m. Los MDT de 0,5 y 2 m pueden tener cobertura parcial. El [WCS oficial](https://servicios.idee.es/wcs-inspire/mdt) está documentado para 5, 25, 200 y otros productos; módulo 07 consulta realmente el catálogo cuando el usuario ejecuta QGIS. No se presupone que los MDT de 0,5 o 2 m estén publicados en WCS. 100 m es un tamaño de malla configurable, no se etiqueta como producto nativo del IGN. Para alta resolución, localizar las teselas oficiales en el Centro de Descargas y añadir sus rutas o enlaces directos COG al catálogo. Los módulos 05/10 consultan y combinan las fuentes aportadas. **Falta automatizar el descubrimiento de todas las teselas de 0,5/2 m a partir del rectángulo**, y verificar los servidores reales de extremo a extremo. 
+**MDT:** [CNIG](https://centrodedescargas.cnig.es/CentroDescargas/modelos-digitales-elevaciones) distribuye productos de 0,5, 2, 5, 25 y 200 m. Los MDT de 0,5 y 2 m pueden tener cobertura parcial. El [WCS oficial](https://servicios.idee.es/wcs-inspire/mdt) está documentado para 5, 25, 200 y otros productos; módulo 07 consulta realmente el catálogo cuando el usuario ejecuta QGIS. No se presupone que los MDT de 0,5 o 2 m estén publicados en WCS. 100 m es un tamaño de malla configurable, no se etiqueta como producto nativo del IGN. Para alta resolución, localizar las teselas oficiales en el Centro de Descargas y añadir sus rutas o enlaces directos COG al catálogo. Los módulos 05/10 consultan y combinan las fuentes aportadas. **Falta automatizar el descubrimiento de todas las teselas de 0,5/2 m a partir del rectángulo**, y verificar los servidores reales de extremo a extremo.
 
 **CLC:** [Copernicus CLC2018](https://land.copernicus.eu/en/products/corine-land-cover/clc2018?tab=download) y [Centro de Descargas CNIG CLC](https://centrodedescargas.cnig.es/CentroDescargas/corine-land-cover). Para ver el mapa: WMS `https://servicios.idee.es/wms-inspire/ocupacion-suelo`. Para obtener polígonos: WFS `https://servicios.idee.es/wfs-inspire/ocupacion-suelo`. Añadir la conexión WFS en QGIS y seleccionar la capa que contenga código CLC numérico; si el esquema INSPIRE no expone el código directamente, descargar el GeoPackage y seleccionar el campo de código. El proceso 02 solicita las entidades en el rectángulo, transforma al CRS de trabajo y rasteriza. No interpreta colores de WMS. Puede usar GeoTIFF con código de 3/5 cifras o la codificación de 44 índices 1–44. **Compruebe la tabla de atributos/leyenda de su edición; los índices de un producto pueden diferir.**
 
@@ -90,7 +88,9 @@ Ver `METODOLOGIA.md` para ecuaciones, unidades y diferencias entre original y ex
 
 ## 7. Validación y continuación
 
-`tests/validation.txt` registra **23 pruebas unitarias aprobadas** del motor independiente, incluida la reproducción de Albox 1989, ambas ramas originales, invariancia NC↔P0, balances de masa y cálculos de presupuesto. Se comprobó la sintaxis de todos los archivos Python. QGIS/GDAL Python no están disponibles en el entorno utilizado; no se ha ejecutado la interfaz ni las llamadas WCS/WFS/COG en vivo. En QGIS, con el plugin activado, abrir la consola de Python y ejecutar:
+La versión 0.1.2 corrige la ejecución de los diez algoritmos en Procesos, permite iniciar el proveedor sin interfaz y avisa si QGIS devuelve un fallo de instalación. Se mantienen las ecuaciones hidrológicas. Se verificaron 33 pruebas unitarias, la instalación en un perfil aislado, la carga de las seis capas de demostración y los diez formularios en QGIS 3.44.15. Los nueve procesos locales se ejecutaron con los datos de ejemplo. El proceso 07 detectó 17 coberturas en el WCS del IGN sin solicitar el detalle de cada una. La consulta del catálogo no valida las descargas remotas completas ni los servicios WFS o COG.
+
+Para repetir la prueba local sin red con el complemento activo, ejecute en la consola Python de QGIS lo siguiente.
 
 ```python
 from modipe_sig.tests.qgis_smoke import run
@@ -99,8 +99,8 @@ run()
 
 La prueba de integración genera una carpeta temporal con las salidas locales. Si falla, conservar el mensaje completo de QGIS y la versión exacta de QGIS/GDAL. Antes de usar en proyectos reales, contrastar con el ejecutable de MODIPÉ 2.0, las tablas originales y ensayos de campo; revisar especialmente la dependencia de escala y la reinfiltración. El instalador original no se ha ejecutado ni modificado; el Excel y el vídeo facilitados quedan por contrastar. `AGENTS.md` contiene instrucciones para continuar el desarrollo en Codex.
 
-## Actualización del complemento (0.1.1)
+## Actualización del complemento (0.1.2)
 
-El panel y el menú HidroMODIPÉ incluyen **Actualizar versión…**. Permite consultar la última publicación de `jmdiez2026/HidroMODIPE`, abrir sus publicaciones en el navegador o elegir un ZIP local. El repositorio es el destino previsto; su existencia y publicación deberán confirmarse. Si es privado, la consulta y descarga automática requieren GitHub CLI instalado y autenticado (`gh auth login`), con permiso de lectura, o bien descargar el ZIP desde el navegador autenticado. No se guardan tokens ni contraseñas en el plugin.
+El panel y el menú HidroMODIPÉ incluyen **Actualizar versión…**. Permite consultar la última publicación de `jmdiez2026/HidroMODIPE`, abrir sus publicaciones en el navegador o elegir un ZIP local. El repositorio es público y permite descargar el ZIP sin iniciar sesión. No se guardan tokens ni contraseñas en el plugin.
 
-Para publicar una actualización, incrementar `metadata.txt` a X.Y.Z, crear una etiqueta `vX.Y.Z` y adjuntar a la publicación el archivo `HidroMODIPE_X_Y_Z.zip` con carpeta raíz `modipe_sig/`. No utilizar el ZIP automático de código fuente de GitHub. El botón comprueba la versión y estructura del paquete, solicita autorización y delega la instalación en el gestor de QGIS. No descarga código de ramas ni realiza actualizaciones silenciosas. La comprobación de estructura e integridad ZIP no autentica por sí sola el contenido; instalar únicamente versiones de confianza. El método interno de instalación de QGIS todavía necesita prueba real en QGIS; si falla, se puede instalar el ZIP manualmente.
+Para publicar una actualización, incrementar `metadata.txt` a X.Y.Z, crear una etiqueta `vX.Y.Z` y adjuntar a la publicación el archivo `HidroMODIPE_X_Y_Z.zip` con carpeta raíz `modipe_sig/`. No utilizar el ZIP automático de código fuente de GitHub. El botón comprueba la versión y estructura del paquete, solicita autorización y delega la instalación en el gestor de QGIS. No descarga código de ramas ni realiza actualizaciones silenciosas. La comprobación de estructura e integridad ZIP no autentica por sí sola el contenido; instalar únicamente versiones de confianza. Si el actualizador falla, instale el ZIP manualmente desde el administrador de complementos de QGIS.

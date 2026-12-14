@@ -1,0 +1,38 @@
+test_measurement (test_core.Cost.test_measurement) ... ok
+test_branches_and_capacity_zero (test_core.Original.test_branches_and_capacity_zero) ... ok
+test_cases_ex7 (test_core.Original.test_cases_ex7) ... ok
+test_equivalent_input (test_core.Original.test_equivalent_input) ... ok
+test_exact_humidity (test_core.Original.test_exact_humidity) ... ok
+test_formula_edges (test_core.Original.test_formula_edges) ... ok
+test_impermeable (test_core.Original.test_impermeable) ... ok
+test_inverse (test_core.Original.test_inverse) ... ok
+test_manual_annual (test_core.Original.test_manual_annual) ... ok
+test_manual_example_j1 (test_core.Original.test_manual_example_j1) ... ok
+test_manual_series (test_core.Original.test_manual_series) ... ok
+test_manual_thresholds (test_core.Original.test_manual_thresholds) ... ok
+test_random_balance (test_core.Original.test_random_balance) ... ok
+test_virtual_rain (test_core.Original.test_virtual_rain) ... ok
+test_ambiguity (test_core.RasterCore.test_ambiguity) ... ok
+test_codes_index (test_core.RasterCore.test_codes_index) ... ok
+test_d8_mass (test_core.RasterCore.test_d8_mass) ... ok
+test_dual (test_core.RasterCore.test_dual) ... ok
+test_lookup (test_core.RasterCore.test_lookup) ... ok
+test_moisture (test_core.RasterCore.test_moisture) ... ok
+test_random_d8 (test_core.RasterCore.test_random_d8) ... ok
+test_reinfiltration (test_core.RasterCore.test_reinfiltration) ... ok
+test_sinks (test_core.RasterCore.test_sinks) ... ok
+test_asset_selection (test_updater.UpdaterTests.test_asset_selection) ... ok
+test_bad_version (test_updater.UpdaterTests.test_bad_version) ... ok
+test_downgrade_and_equal (test_updater.UpdaterTests.test_downgrade_and_equal) ... ok
+test_installed_version (test_updater.UpdaterTests.test_installed_version) ... ok
+test_mismatching_release (test_updater.UpdaterTests.test_mismatching_release) ... ok
+test_missing_asset (test_updater.UpdaterTests.test_missing_asset) ... ok
+test_numeric_version_order (test_updater.UpdaterTests.test_numeric_version_order) ... ok
+test_unsafe_path (test_updater.UpdaterTests.test_unsafe_path) ... ok
+test_valid_package (test_updater.UpdaterTests.test_valid_package) ... ok
+test_wrong_root (test_updater.UpdaterTests.test_wrong_root) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 3.011s
+
+OK
